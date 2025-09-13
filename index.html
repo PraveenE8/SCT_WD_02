@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stopwatch">
+    <h1>⏱ Stopwatch</h1>
+    <div id="time">00:00:00</div>
+    <div class="buttons">
+      <button class="btn start" onclick="startStop()">Start</button>
+      <button class="btn pause" onclick="pause()">Pause</button>
+      <button class="btn reset" onclick="reset()">Reset</button>
+      <button class="btn lap" onclick="lap()">Lap</button>
+    </div>
+    <div id="laps"></div>
+  </div>
+
+  <script>
+    let [seconds, minutes, hours] = [0, 0, 0];
+    let timer = null;
+    let running = false;
+
+    function displayTime() {
+      let h = hours < 10 ? "0" + hours : hours;
+      let m = minutes < 10 ? "0" + minutes : minutes;
+      let s = seconds < 10 ? "0" + seconds : seconds;
+      document.getElementById("time").innerText = `${h}:${m}:${s}`;
+    }
+
+    function stopwatch() {
+      seconds++;
+      if (seconds === 60) {
+        seconds = 0;
+        minutes++;
+      }
+      if (minutes === 60) {
+        minutes = 0;
+        hours++;
+      }
+      displayTime();
+    }
+
+    function startStop() {
+      if (!running) {
+        timer = setInterval(stopwatch, 1000);
+        running = true;
+      }
+    }
+
+    function pause() {
+      clearInterval(timer);
+      running = false;
+    }
+
+    function reset() {
+      clearInterval(timer);
+      [seconds, minutes, hours] = [0, 0, 0];
+      displayTime();
+      running = false;
+      document.getElementById("laps").innerHTML = "";
+    }
+
+    function lap() {
+      if (running) {
+        let lapTime = document.getElementById("time").innerText;
+        let lapDiv = document.createElement("div");
+        lapDiv.className = "lap";
+        lapDiv.innerText = "Lap: " + lapTime;
+        document.getElementById("laps").appendChild(lapDiv);
+      }
+    }
+  </script>
+</body>
+</html>
